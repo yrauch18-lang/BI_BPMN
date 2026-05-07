@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Mein Interaktiver Prozess</title>
+  
+  <!-- 1. Stylings: Damit das Diagramm den ganzen Bildschirm füllt -->
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js/dist/assets/diagram-js.css">
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js/dist/assets/bpmn-font/css/bpmn.css">
+  <style>
+    #canvas { height: 100vh; width: 100%; border: 1px solid #ccc; }
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <!-- Das ist der Container, in dem das Diagramm erscheint -->
+  <div id="canvas"></div>
+
+  <!-- 2. Die bpmn-js Bibliothek laden -->
+  <script src="https://unpkg.com/bpmn-js/dist/bpmn-viewer.development.js"></script>
+  <script src="https://unpkg.com/jquery@3.3.1/dist/jquery.js"></script>
+
+  <script>
+    // 3. Den Viewer initialisieren
+    var bpmnViewer = new BpmnJS({ container: '#canvas' });
+
+    // 4. Deine BPMN-Datei laden
+    async function openDiagram(bpmnXML) {
+      try {
+        await bpmnViewer.importXML(bpmnXML);
+        // Diagramm automatisch an die Fenstergröße anpassen
+        bpmnViewer.get('canvas').zoom('fit-viewport');
+      } catch (err) {
+        console.error('Fehler beim Laden des Diagramms:', err);
+      }
+    }
+
+    // Datei vom lokalen Server laden (Beispielname: prozess.bpmn)
+    $.get('prozess.bpmn', openDiagram, 'text');
+  </script>
+</body>
+</html>
